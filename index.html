@@ -8,9 +8,9 @@
 <meta property="og:title" content="R K Mobile | Your Trusted Mobile Store in Laukaha">
 <meta property="og:description" content="R K Mobile, Main Road, Laukaha, Bihar. Enquire on WhatsApp about smartphones, accessories and offers.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#081a3a">
+<meta name="theme-color" content="#081428">
 <link rel="icon" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 </head>
@@ -18,39 +18,48 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="#home">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 17h2"/></svg>
-      R K Mobile
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 15h2"/></svg>
+      </span>
+      <span class="brand-name">R K Mobile</span>
     </a>
-    <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <nav id="nav">
-      <a href="#home">Home</a>
+    <nav id="nav" aria-label="Main navigation">
       <a href="#about">About</a>
-      <a href="#location">Location</a>
-      <a href="#contact">Contact</a>
-      <a class="btn" href="https://wa.me/918210550830?text=Hello%20R%20K%20Mobile%2C%20I%20want%20to%20know%20more%20about%20your%20mobile%20phones%20and%20services.%20Please%20provide%20me%20with%20the%20details." target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
+      <a href="#location">Visit</a>
+      <a class="nav-wa" href="https://wa.me/918210550830?text=Hello%20R%20K%20Mobile%2C%20I%20want%20to%20know%20more%20about%20your%20mobile%20phones%20and%20services.%20Please%20provide%20me%20with%20the%20details." target="_blank" rel="noopener noreferrer">
+        <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.33 2.39 1.48.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+        <span>WhatsApp</span>
+      </a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section id="home" class="dark">
+  <section id="home" class="hero">
     <div class="wrap two">
       <div class="hero-copy">
-        <h1 class="hero-anim" style="--d: 0.05s">Your Trusted Mobile Store in Laukaha</h1>
-        <p class="hero-anim" style="--d: 0.16s">Looking for a new smartphone or want to know about the latest mobile offers? Connect with R K Mobile directly on WhatsApp. We're here to help!</p>
-        <div class="row hero-anim" style="--d: 0.27s">
-          <a class="btn" href="https://wa.me/918210550830?text=Hello%20R%20K%20Mobile%2C%20I%20want%20to%20know%20more%20about%20your%20mobile%20phones%20and%20services.%20Please%20provide%20me%20with%20the%20details." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-          <a class="btn ghost" href="#location">Visit Our Shop</a>
+        <div class="hero-pill hero-anim" style="--d: 0.04s">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>Mobile Shop &middot; Laukaha, Bihar</span>
         </div>
-        <p class="where hero-anim" style="--d: 0.38s">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
-          Main Road, Laukaha, Bihar.
-        </p>
+
+        <h1 class="hero-anim" style="--d: 0.14s">Your Trusted Mobile Store in Laukaha</h1>
+
+        <p class="hero-sub hero-anim" style="--d: 0.24s">Message us on WhatsApp, call directly, or visit us on Main Road.</p>
+
+        <div class="hero-actions hero-anim" style="--d: 0.34s">
+          <a class="btn-wa hero-btn" href="https://wa.me/918210550830?text=Hello%20R%20K%20Mobile%2C%20I%20want%20to%20know%20more%20about%20your%20mobile%20phones%20and%20services.%20Please%20provide%20me%20with%20the%20details." target="_blank" rel="noopener noreferrer">
+            <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.33 2.39 1.48.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+            <span>Chat on WhatsApp</span>
+          </a>
+          <a class="btn-glass hero-btn" href="https://www.google.com/maps/search/?api=1&amp;query=R%20K%20Mobile%2C%20Main%20Road%2C%20Near%20Bihar%20Gramin%20Bank%2C%20Laukaha%2C%20Bihar%2C%20India" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+            <span>Get Directions</span>
+          </a>
+        </div>
       </div>
 
-      <div class="phone-wrap hero-anim" style="--d: 0.2s">
+      <div class="phone-wrap hero-anim" style="--d: 0.22s">
         <div class="phone">
           <div class="phone-screen">
             <div class="phone-notch" aria-hidden="true">
@@ -91,7 +100,7 @@
   </section>
 
   <section id="about">
-    <div class="wrap two">
+    <div class="wrap about-center">
       <figure class="owner-profile" data-reveal="zoom">
         <div class="owner-ring">
           <img src="assets/owner.webp" alt="Owner of R K Mobile, Laukaha" width="184" height="184" loading="lazy">
@@ -101,12 +110,18 @@
           <span>Laukaha, Bihar</span>
         </figcaption>
       </figure>
-      <div class="about-copy">
-        <h2 data-reveal="up">Welcome to R K Mobile</h2>
-        <p data-reveal="up" style="--d: 0.1s">R K Mobile is your local mobile shop in Laukaha, offering a convenient place to enquire about smartphones, mobile accessories and available offers. Connect with us directly to get information according to your needs.</p>
-        <div data-reveal="up" style="--d: 0.2s">
-          <a class="btn" href="https://wa.me/918210550830?text=Hello%20R%20K%20Mobile%2C%20I%20want%20to%20know%20more%20about%20your%20mobile%20phones%20and%20services.%20Please%20provide%20me%20with%20the%20details." target="_blank" rel="noopener noreferrer">Talk to Us</a>
-        </div>
+
+      <p class="about-eyebrow" data-reveal="up" style="--d: 0.08s">ABOUT US</p>
+      <h2 data-reveal="up" style="--d: 0.14s">Welcome to R K Mobile</h2>
+      <p class="about-desc" data-reveal="up" style="--d: 0.2s">
+        Get simple, honest help when choosing your phone.<br>
+        Visit our shop or message us on WhatsApp.
+      </p>
+      <div data-reveal="zoom" style="--d: 0.28s">
+        <a class="btn-wa" href="https://wa.me/918210550830?text=Hello%20R%20K%20Mobile%2C%20I%20want%20to%20know%20more%20about%20your%20mobile%20phones%20and%20services.%20Please%20provide%20me%20with%20the%20details." target="_blank" rel="noopener noreferrer">
+          <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.33 2.39 1.48.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+          <span>Talk to Us</span>
+        </a>
       </div>
     </div>
   </section>
@@ -144,7 +159,10 @@
       <h2 data-reveal="up">Looking for a New Smartphone?</h2>
       <p data-reveal="up" style="--d: 0.1s">Tell us what you're looking for. Contact R K Mobile directly on WhatsApp to enquire about available phones, prices and offers.</p>
       <div data-reveal="zoom" style="--d: 0.2s">
-        <a class="btn" href="https://wa.me/918210550830?text=Hello%20R%20K%20Mobile%2C%20I%20want%20to%20know%20the%20latest%20mobile%20phone%20prices.%20Please%20share%20the%20available%20options." target="_blank" rel="noopener noreferrer">Enquire Now on WhatsApp</a>
+        <a class="btn-wa" href="https://wa.me/918210550830?text=Hello%20R%20K%20Mobile%2C%20I%20want%20to%20know%20the%20latest%20mobile%20phone%20prices.%20Please%20share%20the%20available%20options." target="_blank" rel="noopener noreferrer">
+          <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.33 2.39 1.48.3.15.47.12.65-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+          <span>Enquire Now on WhatsApp</span>
+        </a>
       </div>
     </div>
   </section>
@@ -177,26 +195,53 @@
 </main>
 
 <footer class="dark">
-  <div class="wrap cols" data-reveal="up">
-    <div>
-      <strong>R K Mobile</strong>
-      <p>Your Trusted Mobile Store in Laukaha.</p>
+  <div class="wrap footer-cols" data-reveal="up">
+    <div class="footer-brand">
+      <a class="brand" href="#home">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 15h2"/></svg>
+        </span>
+        <span class="brand-name">R K Mobile</span>
+      </a>
+      <p>Your Trusted Mobile Store in Laukaha. Enquire directly on WhatsApp or visit our shop on Main Road.</p>
     </div>
-    <nav aria-label="Quick links">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#location">Location</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <p>
-      <a href="tel:+918210550830">+91 8210550830</a><br>
-      <a href="mailto:r.ktraders4565@gmail.com">r.ktraders4565@gmail.com</a><br>
-      Main Road, Laukaha, Near Bihar Gramin Bank, Laukaha.
-    </p>
+
+    <div class="footer-group">
+      <h3 class="footer-title">Quick Links</h3>
+      <nav class="footer-links" aria-label="Quick links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#location">Location</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="footer-group">
+      <h3 class="footer-title">Contact Us</h3>
+      <ul class="footer-contact">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+918210550830">+91 8210550830</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm18 2-10 7L2 6"/></svg>
+          <a href="mailto:r.ktraders4565@gmail.com">r.ktraders4565@gmail.com</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          <span>Main Road, Laukaha, Near Bihar Gramin Bank, Laukaha, Bihar.</span>
+        </li>
+      </ul>
+    </div>
   </div>
-  <div class="wrap end">
-    <span>© 2026 R K Mobile. All Rights Reserved.</span>
-    <a href="https://alokkumariitm.github.io/addrex-solution/index.html" target="_blank" rel="noopener noreferrer">Powered by AddreX Solution</a>
+
+  <div class="wrap footer-end">
+    <span class="footer-copy">© 2026 R K Mobile. All Rights Reserved.</span>
+    <a class="addrex-pill" href="https://alokkumariitm.github.io/addrex-solution/index.html" target="_blank" rel="noopener noreferrer">
+      <svg class="code-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+      <span>Built &amp; powered by <strong>AddreX Solution</strong></span>
+      <span class="hand-ico" aria-hidden="true">&#x1F448;</span>
+    </a>
   </div>
 </footer>
 

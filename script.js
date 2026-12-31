@@ -1,8 +1,6 @@
 document.documentElement.classList.add('js');
 
 const header = document.querySelector('header');
-const menu = document.getElementById('menu');
-const nav = document.getElementById('nav');
 
 if (header) {
   const onScroll = () => {
@@ -10,34 +8,6 @@ if (header) {
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-}
-
-if (menu && nav) {
-  const setMenu = (open) => {
-    nav.classList.toggle('open', open);
-    menu.setAttribute('aria-expanded', String(open));
-  };
-
-  menu.addEventListener('click', () => {
-    setMenu(!nav.classList.contains('open'));
-  });
-
-  nav.addEventListener('click', (e) => {
-    if (e.target.closest('a')) setMenu(false);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) {
-      setMenu(false);
-      menu.focus();
-    }
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 860 && nav.classList.contains('open')) {
-      setMenu(false);
-    }
-  });
 }
 
 const waForm = document.getElementById('wa-form');
