@@ -1,98 +1,79 @@
-/* ==========================================================================
-   R K Mobile — Minimal progressive enhancement
-   All content stays visible even if JavaScript fails or is disabled.
-   ========================================================================== */
+document.documentElement.classList.add('js');
 
-(function () {
-  "use strict";
+const header = document.querySelector('header');
+const menu = document.getElementById('menu');
+const nav = document.getElementById('nav');
 
-  var prefersReducedMotion =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (header) {
+  const onScroll = () => {
+    header.classList.toggle('scrolled', window.scrollY > 12);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
 
-  // 1. Pause hero phone float on touch/pointer press, resume when released.
-  var phone = document.getElementById("hero-phone");
-  if (phone && !prefersReducedMotion) {
-    var pausePhone = function () {
-      phone.classList.add("is-paused");
-    };
-    var resumePhone = function () {
-      phone.classList.remove("is-paused");
-    };
-
-    phone.addEventListener("pointerdown", pausePhone, { passive: true });
-    phone.addEventListener("pointerup", resumePhone, { passive: true });
-    phone.addEventListener("pointercancel", resumePhone, { passive: true });
-    phone.addEventListener("touchstart", pausePhone, { passive: true });
-    phone.addEventListener("touchend", resumePhone, { passive: true });
-    phone.addEventListener("touchcancel", resumePhone, { passive: true });
-  }
-
-  // 2. Soft one-time reveal for at most 2 sections (About & Visit).
-  var revealTargets = document.querySelectorAll(".reveal");
-  if (
-    prefersReducedMotion ||
-    !revealTargets.length ||
-    !("IntersectionObserver" in window)
-  ) {
-    return;
-  }
-
-  document.documentElement.classList.add("js-motion");
-
-  var show = function (el) {
-    el.classList.remove("reveal-hidden");
-    el.classList.add("is-visible");
+if (menu && nav) {
+  const setMenu = (open) => {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
   };
 
-  var revealPassed = function () {
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    revealTargets.forEach(function (el) {
-      if (!el.classList.contains("reveal-hidden")) return;
-      if (el.getBoundingClientRect().top < vh * 0.96) {
-        show(el);
-        observer.unobserve(el);
-      }
-    });
-  };
+  menu.addEventListener('click', () => {
+    setMenu(!nav.classList.contains('open'));
+  });
 
-  var observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
-          show(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.08,
-      rootMargin: "0px 0px -16px 0px",
-    }
-  );
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setMenu(false);
+  });
 
-  var vh = window.innerHeight || document.documentElement.clientHeight;
-  revealTargets.forEach(function (el) {
-    var rect = el.getBoundingClientRect();
-    // Only hide elements that actually start below the viewport.
-    if (rect.top > vh * 0.92) {
-      el.classList.add("reveal-hidden");
-      observer.observe(el);
-    } else {
-      show(el);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      setMenu(false);
+      menu.focus();
     }
   });
 
-  window.addEventListener("scroll", revealPassed, { passive: true });
-  window.addEventListener("hashchange", revealPassed, { passive: true });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 860 && nav.classList.contains('open')) {
+      setMenu(false);
+    }
+  });
+}
 
-  // Safety fallback so nothing can remain hidden on unexpected viewports.
-  window.setTimeout(function () {
-    revealTargets.forEach(function (el) {
-      if (el.classList.contains("reveal-hidden")) {
-        show(el);
-        observer.unobserve(el);
-      }
-    });
-  }, 4500);
-})();
+const waForm = document.getElementById('wa-form');
+const waInput = document.getElementById('wa-input');
+
+if (waForm && waInput) {
+  const defaultMsg =
+    'Hello R K Mobile, I want to ask about a phone and available offers.';
+
+  waForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = waInput.value.trim() || defaultMsg;
+    const url = `https://wa.me/918210550830?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    waInput.value = '';
+  });
+}
+
+const revealEls = document.querySelectorAll('[data-reveal]');
+
+if (revealEls.length) {
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries, io) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+}
